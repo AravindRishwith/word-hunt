@@ -1,0 +1,13 @@
+{
+  "name": "word-hunt",
+  "version": "1.0.0",
+  "private": true,
+  "description": "An offline-friendly 4x4 word-finding game for young learners, families and classrooms.",
+  "scripts": {
+    "check": "node --check app.js && node --check engine.js && node --check words.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

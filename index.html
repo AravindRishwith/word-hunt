@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#183b2b">
+  <meta name="description" content="A playful Word Hunt game for young learners. Find familiar words, earn stars and build your own word collection.">
+  <title>Word Hunt | Little Word Explorers</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#playground">Skip to the game</a>
+  <header class="site-header" id="top">
+    <div class="header-inner wrap">
+      <a class="brand" href="#top" aria-label="Word Hunt home">
+        <span class="brand-emblem" aria-hidden="true"><span>W</span><i>✦</i></span>
+        <span class="brand-name"><strong>WORD HUNT</strong><small>WORD FINDING GAME</small></span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#playground">Play</a>
+        <a href="#board-lab">Board Lab</a>
+        <a href="#my-garden">My Words</a>
+        <a href="#word-basket">Word Basket</a>
+      </nav>
+      <div class="header-actions">
+        <button class="sound-toggle" id="soundToggle" type="button" aria-pressed="false" title="Turn game sounds on or off">🔇 <span>Sound off</span></button>
+        <a class="header-cta" href="#playground">Let's play <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-pattern" aria-hidden="true"><span>✿</span><span>✦</span><span>❋</span><span>✧</span></div>
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> A PLAYFUL PLACE TO FIND WORDS</p>
+          <h1>Find a word.<br><em>Earn a star.</em></h1>
+          <p class="hero-lede">A playful letter adventure for curious kids. Spot familiar words, learn new ones and collect stars as you play.</p>
+          <div class="hero-actions">
+            <a class="button button-gold" href="#playground">Start exploring <span aria-hidden="true">→</span></a>
+            <a class="text-link" href="#how-to-play">How to play <span aria-hidden="true">↓</span></a>
+          </div>
+          <div class="hero-proof"><span class="avatar-dots" aria-hidden="true"><i>🐯</i><i>🐼</i><i>🐸</i></span><span>Made for little learners, families and classrooms</span></div>
+        </div>
+        <div class="hero-art" aria-label="Illustration for the Word Hunt game">
+          <div class="sun-disc"></div>
+          <div class="floating-note note-one">A B C</div>
+          <div class="floating-note note-two">✦ +10</div>
+          <div class="garden-card">
+            <div class="garden-card-top"><span>WORD HUNT</span><span class="tiny-spark">✦</span></div>
+            <div class="hunt-letter-grid" aria-hidden="true">
+              <span>W</span><span>O</span><span>R</span><span>D</span>
+            </div>
+            <div class="garden-card-bottom"><b>HUNT</b><span>one word at a time</span></div>
+          </div>
+          <div class="hero-orbit orbit-one">A</div><div class="hero-orbit orbit-two">★</div>
+          <span class="hero-caption">FIND · PLAY · LEARN</span>
+        </div>
+      </div>
+      <div class="hero-bottom wrap">
+        <div><b>4 × 4</b><span>letter board</span></div>
+        <div><b>8 ways</b><span>to move around</span></div>
+        <div><b>Everyday</b><span>words to discover</span></div>
+        <div><b>Offline</b><span>no sign-in needed</span></div>
+      </div>
+    </section>
+
+    <section class="play-section section-space" id="playground">
+      <div class="wrap">
+        <div class="section-heading heading-row">
+          <div><p class="eyebrow">THE PLAY PATCH</p><h2>Ready, set, <em>word hunt!</em></h2><p>Join letters that touch. Connect the letters and discover a word.</p></div>
+          <div class="game-settings"><div class="level-picker"><label for="levelSelect">Word length target</label><select id="levelSelect"><option value="3" selected>3 letters</option><option value="4">4 letters</option><option value="5">5 letters</option><option value="6">6 letters</option></select></div><div class="level-picker"><label for="lengthMode">Length rule</label><select id="lengthMode"><option value="atleast" selected>This many or more</option><option value="exact">Exactly this many</option></select></div><div class="level-picker"><label for="scoringSelect">How to score</label><select id="scoringSelect"><option value="stars">Star points</option><option value="classic">Classic points</option><option value="letters">One point per letter</option></select></div></div>
+        </div>
+
+        <div class="game-layout">
+          <section class="game-board-card" aria-label="Word game board">
+            <div class="board-card-head">
+              <div><span class="mini-label">TODAY'S LETTER PATCH</span><h3>Pick your path</h3></div>
+              <div class="board-count"><span class="pulse-dot"></span><span id="boardWordCount">Finding words…</span></div>
+            </div>
+            <div class="mode-tabs" role="tablist" aria-label="Game mode">
+              <button class="mode-tab active" type="button" role="tab" data-mode="explore" aria-selected="true">🌱 Explore</button>
+              <button class="mode-tab" type="button" role="tab" data-mode="challenge" aria-selected="false">⏱ Challenge</button>
+              <button class="mode-tab" type="button" role="tab" data-mode="watch" aria-selected="false">🔎 Watch</button>
+            </div>
+
+            <div class="board-stage" id="boardStage">
+              <div class="board-glow" aria-hidden="true"></div>
+              <div class="letter-board" id="board" aria-label="4 by 4 letter board"></div>
+              <svg class="path-layer" id="pathLayer" aria-hidden="true"></svg>
+              <div class="board-sparkles" id="boardSparkles" aria-hidden="true"></div>
+            </div>
+            <p class="board-instruction" id="boardInstruction">Drag across touching letters. You can move sideways, up, down or diagonally.</p>
+            <div class="current-spelling" aria-live="polite">
+              <span class="spell-label">YOUR WORD</span><strong id="currentWord">TAP OR TRACE</strong><span id="spellHint">Letters will appear here</span><b class="spell-count" id="currentLength">READY</b>
+            </div>
+            <div class="word-feedback info" id="wordFeedback" role="status" aria-live="polite">
+              <span class="feedback-icon" id="feedbackIcon" aria-hidden="true">✦</span>
+              <div class="feedback-copy"><b id="feedbackTitle">Ready when you are!</b><p id="feedbackDetail">Trace or type a word. Word Hunt will tell you if it is correct and how many letters it has.</p></div>
+              <span class="feedback-length" id="feedbackLength">WORD HUNT</span>
+            </div>
+            <div class="board-tools">
+              <button class="tool-button primary" id="newBoard" type="button">🌼 New board</button>
+              <button class="tool-button" id="shuffleBoard" type="button">⤨ Mix</button>
+              <button class="tool-button" id="rotateBoard" type="button">↻ Turn</button>
+              <button class="tool-button" id="undoBoard" type="button" disabled>↶ Undo</button>
+            </div>
+            <form class="type-word-form" id="typeWordForm">
+              <label for="typedWord">Or type a word you can see</label>
+              <div class="type-word-row"><input id="typedWord" type="text" maxlength="8" autocomplete="off" autocapitalize="none" placeholder="Type here…"><button type="submit">Check word</button></div>
+              <button class="use-path-button" id="usePathButton" type="button" hidden>Use my traced word ✓</button>
+            </form>
+            <details class="board-letter-editor"><summary>Change the board letters</summary><form id="boardLettersForm"><label class="sr-only" for="boardLettersInput">Enter sixteen letters for the board</label><input id="boardLettersInput" maxlength="16" placeholder="Example: catdogsunrainpen"><button type="submit">Use these letters</button></form><small>Enter exactly 16 letters, row by row.</small></details>
+          </section>
+
+          <aside class="play-side-card">
+            <div class="side-topline"><span class="side-kicker">YOUR ADVENTURE</span><span class="sunflower" aria-hidden="true">✿</span></div>
+            <div class="mode-panel" id="explorePanel">
+              <div class="mode-panel-intro"><h3>Word explorer</h3><p>Find a word in the list and tap it to see its path on the board.</p></div>
+              <div class="mini-stats">
+                <div><b id="exploreWords">0</b><span>words hiding</span></div><div><b id="exploreLongest">0</b><span>longest word</span></div>
+              </div>
+              <label class="search-field"><span class="sr-only">Search found words</span><span>⌕</span><input id="wordFilter" type="search" placeholder="Find a word…"></label>
+              <div class="found-word-list" id="wordList"><p class="empty-note">Your word list will appear here.</p></div>
+              <div class="selected-word-card" id="selectedWordCard"><span class="selected-icon">🌼</span><div><b id="selectedWordTitle">Pick a word</b><p id="selectedWordHint">Tap a word from the list to learn a little more.</p></div><button type="button" id="learnSelected" disabled title="Save this word to My Word Collection">＋</button></div>
+            </div>
+
+            <div class="mode-panel" id="challengePanel" hidden>
+              <div class="mode-panel-intro"><h3>Star challenge</h3><p>Find as many words as you can before the timer runs out. Every new word earns stars!</p></div>
+              <div class="timer-card"><div class="timer-ring" id="timerRing"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" class="timer-track"/><circle cx="60" cy="60" r="52" class="timer-progress" id="timerProgress"/></svg><div><b id="timerText">1:00</b><span>TIME LEFT</span></div></div><div class="timer-score"><b id="roundScore">0</b><span id="roundScoreLabel">star points</span><small id="roundWords">0 words found</small></div></div>
+              <div class="challenge-controls"><label for="roundDuration">Round length</label><select id="roundDuration"><option value="60">1 minute</option><option value="90">90 seconds</option><option value="120">2 minutes</option></select><button class="button button-green full-width" id="startRound" type="button">Start my round</button><button class="button button-end-round full-width" id="endRound" type="button" disabled>■ End round</button></div>
+              <section class="challenge-targets" aria-labelledby="challengeTargetsTitle">
+                <div class="challenge-targets-head"><div><span class="mini-label">YOUR WORD CHECKLIST</span><h4 id="challengeTargetsTitle">Words to find</h4><p>These words are hiding in this puzzle. Find each one to earn the points shown.</p></div><strong id="challengeTargetCount">0 / 0</strong></div>
+                <div class="challenge-target-progress" aria-hidden="true"><span id="challengeTargetProgress"></span></div>
+                <div class="challenge-target-list" id="challengeWordList" aria-live="polite"><p class="empty-note">Start a round to see the words hiding on your board.</p></div>
+                <p class="challenge-target-note">✓ Found words earn points immediately. The remaining words stay visible until the round ends.</p>
+              </section>
+              <div class="round-found" id="playFound"><span class="mini-label">WORDS I FOUND</span><p class="empty-note">Your words will grow here.</p></div>
+              <div class="round-result" id="playResult" hidden aria-live="polite">
+                <div class="round-result-head"><b id="roundResultTitle">Round complete!</b><strong id="roundResultScore">0 points</strong></div>
+                <p id="roundResultDetail"></p>
+                <div class="round-result-columns">
+                  <section><b>YOU FOUND</b><div id="roundResultFound" class="round-result-word-list"></div></section>
+                  <section><b>STILL TO FIND</b><div id="roundResultMissed" class="round-result-word-list"></div></section>
+                </div>
+              </div>
+            </div>
+
+            <div class="mode-panel" id="watchPanel" hidden>
+              <div class="mode-panel-intro"><h3>Peek inside the puzzle</h3><p>Watch the computer try letter paths. Press Step to move one small step at a time.</p></div>
+              <div class="watch-controls"><button type="button" class="button button-green" id="watchRun">▶ Run</button><button type="button" class="button button-outline" id="watchStep">Step →</button><button type="button" class="button button-outline" id="watchRestart">Restart</button></div>
+              <label class="watch-speed" for="watchSpeed"><span>Speed</span><input id="watchSpeed" type="range" min="1" max="100" value="45"><output id="watchSpeedText">Medium</output></label>
+              <div class="mini-stats"><div><b id="watchSteps">0</b><span>steps explored</span></div><div><b id="watchWords">0</b><span>words spotted</span></div></div>
+              <div class="watch-message" id="watchMessage">The search starts at each square and follows neighbouring letters.</div>
+              <div class="watch-word-list" id="watchFound"><p class="empty-note">Words discovered during the search appear here.</p></div>
+            </div>
+
+            <div class="tiny-encouragement"><span>🌟</span><p><b>Little tip</b><br>Longer words usually earn more stars. Take your time and have fun!</p></div>
+          </aside>
+        </div>
+
+        <div class="hint-box hint-box-prominent" id="hintBox">
+          <div class="hint-heading"><span aria-hidden="true">💡</span><div><b>Need a little help?</b><p id="hintText">Tap for a clear clue about a word hiding on this board.</p><small id="hintProgress">Hints come in three steps: a clue, the first and last letters, then the answer path.</small></div></div>
+          <button id="getHint" type="button">Show me a hint</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="lab-section section-space" id="board-lab">
+      <div class="wrap lab-grid">
+        <div class="lab-copy">
+          <p class="eyebrow">MAKE A NEW ADVENTURE</p><h2>The <em>Board Lab</em></h2><p>Mix up the letters and grow a fresh puzzle. Choose how many words you would like the new board to hide.</p>
+          <div class="lab-steps"><div><span>01</span><p>Pick your word target</p></div><div><span>02</span><p>Grow a new letter board</p></div><div><span>03</span><p>Start hunting!</p></div></div>
+        </div>
+        <div class="lab-card">
+          <div class="lab-card-head"><div><span class="mini-label">YOUR PUZZLE RECIPE</span><h3>Build a board</h3></div><span class="lab-flower">✿</span></div>
+          <label class="range-label" for="targetWords"><span>At least this many words</span><strong><output id="targetWordsOut" for="targetWords">8</output> words</strong></label>
+          <input type="range" id="targetWords" min="3" max="24" step="1" value="8">
+          <div class="lab-select-grid"><label>Longest word<select id="targetLongest"><option value="0">Any length</option><option value="4">4 letters</option><option value="5">5 letters</option><option value="6">6 letters</option></select></label><label>Letter style<select id="letterMix"><option value="everyday">Everyday mix</option><option value="vowels">More vowels</option><option value="simple">Easy letters</option></select></label><label>Boards to grow<select id="boardsToKeep"><option value="1">1 board</option><option value="3" selected>3 boards</option><option value="5">5 boards</option></select></label></div>
+          <div class="lab-button-row"><button class="button button-gold" id="generate" type="button">✨ Grow a board</button><button class="button button-outline" id="stopGenerating" type="button" disabled>Stop</button></div>
+          <div class="lab-progress" id="generateStatus" aria-live="polite">Ready when you are. Your best board will appear here.</div>
+          <div class="lab-output"><div class="mini-board" id="slot" aria-label="Generated board preview"></div><div class="lab-numbers"><div><b id="genTried">0</b><span>boards tried</span></div><div><b id="genKept">0</b><span>words on best board</span></div><div><b id="genLongest">0</b><span>longest word</span></div></div></div>
+          <div class="generated-board-list" id="generatedBoards"><p class="empty-note">Your new boards will appear here.</p></div>
+          <button class="button button-green full-width" type="button" id="useGenerated" disabled>Play selected board</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="garden-section section-space" id="my-garden">
+      <div class="wrap">
+        <div class="section-heading garden-heading"><div><p class="eyebrow">YOUR LITTLE ACHIEVEMENTS</p><h2>My Word <em>Collection</em></h2><p>Every word you save stays here so you can revisit and practise it.</p></div><div class="garden-total"><span>✿</span><div><b id="gardenCount">0</b><small>words saved</small></div></div></div>
+        <div class="garden-dashboard">
+          <div class="garden-bed"><div class="garden-bed-head"><h3>My saved words</h3><span id="gardenEncouragement">Your first word is waiting!</span></div><div class="planted-words" id="plantedWords"><div class="garden-empty"><span>🌱</span><b>Your word collection starts with one word.</b><p>Find a word and tap the + button to save it here.</p></div></div></div>
+          <div class="badge-bed"><div class="badge-bed-head"><h3>My star badges</h3><span>Keep exploring!</span></div><div class="badge-grid" id="badgeGrid"></div><div class="badge-progress"><span>My total star points</span><b id="totalPoints">0</b></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="basket-section section-space" id="word-basket">
+      <div class="wrap">
+        <div class="section-heading"><div><p class="eyebrow">A BASKET FULL OF WORDS</p><h2>Meet the <em>word basket</em></h2><p>Explore familiar words, learn a clue and check whether a word belongs in this game.</p></div><div class="basket-stamp" aria-hidden="true">A–Z<br><span>✦</span></div></div>
+        <div class="basket-layout">
+          <div class="dictionary-card">
+            <div class="dictionary-head"><div><span class="mini-label">THE EVERYDAY WORD COLLECTION</span><h3 id="dictionaryTitle">Little learner words</h3></div><div class="dictionary-count"><b id="dictionaryCount">0</b><span>words inside</span></div></div>
+            <div class="dictionary-tools"><label class="search-field"><span>⌕</span><input id="dictionarySearch" type="search" placeholder="Search a word…"></label><label class="select-filter"><span class="sr-only">Choose word category</span><select id="categoryFilter"><option value="all">All topics</option></select></label></div>
+            <div class="category-pills" id="categoryPills"></div>
+            <div class="dictionary-words" id="dictionaryWords"></div>
+          </div>
+          <aside class="word-helper-card">
+            <div class="helper-flower">🌼</div><span class="mini-label">WORD CHECKER</span><h3>Is it in the basket?</h3><p>Type a word to see whether it is part of this little collection.</p>
+            <form id="wordCheckForm"><input id="wordCheckInput" type="text" maxlength="12" placeholder="Try mango…"><button type="submit">Check it</button></form>
+            <div class="word-check-result" id="wordCheckResult" aria-live="polite">Your answer will appear here.</div>
+            <div class="helper-divider"></div>
+            <span class="mini-label">FAMILY & TEACHER CORNER</span><h3>Bring your own words</h3><p>Load a small classroom or family word list from a text file.</p>
+            <label class="upload-button" for="customWordsFile">＋ Choose a .txt word file</label><input class="sr-only" id="customWordsFile" type="file" accept=".txt,.csv,text/plain,text/csv">
+            <label class="paste-label" for="pasteWords">Or paste words here</label><textarea id="pasteWords" rows="4" placeholder="cat
+dog
+apple
+sun"></textarea><button class="restore-button use-pasted" id="usePastedWords" type="button">Use pasted words</button>
+            <button class="restore-button" id="restoreWords" type="button">Restore starter words</button>
+            <p class="upload-status" id="uploadStatus">Custom words stay in this browser session.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="how-section section-space" id="how-to-play">
+      <div class="wrap">
+        <div class="section-heading"><div><p class="eyebrow">A FEW LITTLE STEPS</p><h2>How to <em>play</em></h2><p>No rush and no tricky rules. Just follow the letters and have a go.</p></div></div>
+        <div class="how-grid">
+          <article class="how-card"><span class="how-number">01</span><div class="how-icon">👀</div><h3>Look for a word</h3><p>Find letters that could make a word you know, like CAT, SUN or BUS.</p></article>
+          <article class="how-card"><span class="how-number">02</span><div class="how-icon">👆</div><h3>Join touching letters</h3><p>Drag across nearby squares. Sideways, up, down and diagonal moves all count.</p></article>
+          <article class="how-card"><span class="how-number">03</span><div class="how-icon">⭐</div><h3>Collect your stars</h3><p>Find a new word to earn points. Save it to your word collection and learn its clue.</p></article>
+          <article class="how-card"><span class="how-number">04</span><div class="how-icon">🌱</div><h3>Build your word collection</h3><p>Try another board, use a hint or play a timed challenge. Every new word adds to your collection.</p></article>
+        </div>
+        <div class="grown-up-note"><span>👩‍🏫</span><div><b>A note for grown-ups</b><p>The starter basket focuses on familiar English words, everyday Indian foods, festivals, school objects and play. It is designed for relaxed practice, not as an official school syllabus or a test of a child's ability.</p></div></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="wrap footer-inner"><a class="brand footer-brand" href="#top"><span class="brand-emblem" aria-hidden="true"><span>W</span><i>✦</i></span><span class="brand-name"><strong>WORD HUNT</strong><small>WORD FINDING GAME</small></span></a><p>A little word hunt can lead to a big discovery.</p><a href="#top" class="back-top">Back to top ↑</a></div><div class="wrap footer-bottom"><span>Made for curious little minds.</span><span>Runs right in your browser · No account needed</span></div></footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="celebration-layer" id="celebrationLayer" aria-hidden="true"></div>
+  <script src="words.js"></script>
+  <script src="engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
